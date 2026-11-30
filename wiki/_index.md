@@ -1,6 +1,6 @@
 status: integrated
 sources: [[raw/context-md-2026-06-11.pt.md]], [[raw/claude-md-2026-06-11.pt.md]]
-updated: 2026-11-24
+updated: 2026-11-30
 
 # AlertaVida Wiki Index
 
@@ -29,6 +29,7 @@ updated: 2026-11-24
 - [[projects/layer-6-api]]
 - [[projects/layer-7-visual-interface]]
 - [[projects/layer-8-notification]]
+- [[projects/warning-chain-observatory]] — proposal: seven questions on how well forecast → INMET warning → CEMADEN alert lined up over the 2026–2027 rainy season, with definitions, limits and prerequisites P1–P6
 
 ### Components
 - [[components/monitor]]
@@ -94,3 +95,4 @@ updated: 2026-11-24
 - [[decisions/database-and-dispatcher-132]] — issue #132: partial pending-events index (schema step 2, 516 KB → 4 KB), batched visto_ultima_vez stamping, dispatcher handlers outside the write lock (proved by a test that fails on the old code); at-least-once unchanged
 - [[decisions/inmet-warnings-as-context]] — issue #153: INMET severe-weather warnings stored with their IBGE codes and annotate alerts in their municipality (a warning covers up to ~3,200 municipalities, so it is never an alert or incident); JSON `Z` timestamps are Brasília time; daily contract test vs CAP
 - [[decisions/open-archive-from-backup]] — issue #158: the first consumer is an open archive, not public alerts — CSV export + static site generated daily from the backup (never the live database), coverage recorded as data (`rodadas` table + journal extracts; windows, not round counts), dictionary generated from the CSV column definitions; publication waits for the data licence
+- [[decisions/project-direction-2026-11]] — maintainer decision 2026-11-30: portfolio + an academic result later (the warning-chain observatory) + findings delivered to CEMADEN and INMET; no new product layer; the MAPA/INMET LAI request was reclassified and closed without an answer
