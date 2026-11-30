@@ -1,6 +1,6 @@
 status: verified
 sources: [[raw/context-md-2026-06-11.pt.md]] (§10)
-updated: 2026-11-22
+updated: 2026-11-30
 
 # Changelog
 
@@ -97,3 +97,4 @@ Immutable record translated from the original Portuguese in [[raw/context-md-202
 | 2026-11-23 | Issue #131 — duplication consolidated, no behaviour change. `aplicar_resultado_deteccao` writes through `_inserir_evento_outbox` (one INSERT into the outbox; a test pinning the exact row passes against both the old and the new `database.py`). `criar_bus_producao()` subscribes from `TipoEventoDetectado` + the now-public `TIPOS_EVENTO_INCIDENTE` instead of string literals; a test asserts all 9 types have a handler. New `bootstrap.py`: `fontes_producao()` and `configurar_logging()`, used by both `monitor.py` and `scheduler.py`. |
 | 2026-11-23 | Issue #132 — `idx_eventos_pendentes` made partial (`WHERE processado_em IS NULL`) by `user_version` step 1 → 2: 516 KB → 4 KB on a production copy, file −12 % vacuumed. Seen/absent stamping batched per source (`_atualizar_em_lote`). `OutboxDispatcher` publishes with no write transaction open and marks the batch in one short transaction — a handler writing with `timeout=0` fails from the 2nd event on the old code, succeeds on all with the new. See [[decisions/database-and-dispatcher-132]]. |
 | 2026-11-23 | Issue #153 — INMET severe-weather warnings as **context**, never alerts (maintainer's option A): `InmetSource` + `AvisoMeteorologico`, tables `avisos_meteorologicos` / `aviso_municipios`, `avisos_vigentes(codibge, instante)` computed at read time, scheduler job `avisos` every 30 min, daily contract test comparing JSON and CAP times. The JSON's `Z` timestamps are Brasília time — read as UTC−3. First real annotation: CEMADEN alert 3592 (Rio de Janeiro) under *Tempestade / Perigo Potencial*. See [[decisions/inmet-warnings-as-context]]. |
+| 2026-11-30 | Project direction (maintainer): portfolio, an academic result later and findings for CEMADEN/INMET — [[decisions/project-direction-2026-11]]. The MAPA/INMET LAI request (21210.012897/2026-66) was reclassified as an ombudsman request and closed without an answer. The analysis is the [[projects/warning-chain-observatory]] (proposal): seven questions, shared definitions, prerequisites P1–P6, cancelled INMET warnings (#153) first |
