@@ -78,18 +78,6 @@ evidências (em inglês).
   quando o coletor fica em silêncio
   ([#141](wiki/decisions/phase2-azure-for-students.md)).
 
-## O que foi testado e descartado
-
-As ideias medidas e rejeitadas ficam registradas. Elas fazem parte do
-resultado.
-
-| Ideia | Por que foi descartada |
-|---|---|
-| Alertas para o público | O canal oficial já existe (Defesa Civil, SMS 40199). Um terceiro emitindo alertas traz risco de confiança e jurídico. |
-| Correlação entre fontes (Camada 5) | Construída e rodada em produção: 0 de 4.251 observações ligaram duas fontes. Congelada. |
-| Previsão do WeatherNext como fonte | Uma grade de previsão não tem identidade de evento, e usá-la faria o projeto emitir alertas próprios. Mantida como insumo de análise offline ([#68](wiki/decisions/weathernext-anticipation-not-datasource.md)). |
-| API pública na VM | Abre uma porta numa máquina de 1 GiB para leitores que ainda não existem. Um acervo estático atende a mesma necessidade. |
-
 ## Como rodar
 
 Python 3.13 e [uv](https://docs.astral.sh/uv/).
