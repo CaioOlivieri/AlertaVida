@@ -76,18 +76,6 @@ evidence behind it.
   switch that alerts when the collector goes quiet
   ([#141](wiki/decisions/phase2-azure-for-students.md)).
 
-## What was tried and dropped
-
-Ideas that were measured and rejected are kept on record. They are part of
-the result.
-
-| Idea | Why it was dropped |
-|---|---|
-| Alerts to the public | The official channel exists (Defesa Civil, SMS 40199). A third party alerting carries trust and legal risk. |
-| Cross-source correlation (Layer 5) | Built and run in production: 0 of 4,251 observations ever linked two sources. Frozen. |
-| WeatherNext forecast as a source | A forecast grid has no event identity, and ingesting it would make the project issue its own alerts. Kept as an offline analysis input ([#68](wiki/decisions/weathernext-anticipation-not-datasource.md)). |
-| Public API on the VM | Opens a port on a 1 GiB host for readers who do not exist yet. A static archive serves the same need. |
-
 ## Running
 
 Python 3.13 and [uv](https://docs.astral.sh/uv/).
